@@ -44,7 +44,10 @@ Plans:
   3. No timestamped dirs (YYYY-MM-DD_HH-MM-SS-*) remain under reports/baseline
   4. No sim_qps_* dirs remain under reports/baseline
   5. No .log files remain under reports/
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 02-01-PLAN.md -- Run flatten script for real and verify file counts
+- [ ] 02-02-PLAN.md -- Delete old timestamped dirs, sim_qps_* dirs, .log files and verify cleanup
 
 ### Phase 3: Create PVC & Infrastructure
 **Goal**: A 200Gi PVC is bound in the ml-pipelines namespace and a helper pod is running with the PVC mounted
@@ -87,11 +90,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Write Flatten Script | 1/1 | Complete | 2026-04-18 |
-| 2. Run Flatten, Verify & Cleanup Old | 0/0 | Not started | - |
+| 2. Run Flatten, Verify & Cleanup Old | 0/2 | Not started | - |
 | 3. Create PVC & Infrastructure | 0/0 | Not started | - |
 | 4. Upload to PVC | 0/0 | Not started | - |
 | 5. Local Cleanup & Final Verification | 0/0 | Not started | - |
 
 ---
 *Roadmap created: 2026-04-18*
-*Last updated: 2026-04-18 -- Phase 1 complete*
+*Last updated: 2026-04-18 -- Phase 2 planned (2 plans)*
