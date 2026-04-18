@@ -12,7 +12,7 @@ Reorganize 216 Vidur LLM inference simulation runs from nested timestamped direc
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Write Flatten Script** - Create scripts/flatten_reports.py that reorganizes 8x3x9 combos from timestamped dirs to flat qps_{X}/ layout
+- [x] **Phase 1: Write Flatten Script** - Create scripts/flatten_reports.py that reorganizes 8x3x9 combos from timestamped dirs to flat qps_{X}/ layout
 - [ ] **Phase 2: Run Flatten, Verify & Cleanup Old** - Execute flatten script, verify file counts, delete old timestamped dirs and logs
 - [ ] **Phase 3: Create PVC & Infrastructure** - Save PVC manifest, apply it, wait for binding, spin up archive helper pod
 - [ ] **Phase 4: Upload to PVC** - Tar-stream reports/ and cache/ to PVC, verify upload, clean up helper pod
@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Script prints a summary showing combos processed, QPS points found, and any missing combos
 **Plans:** 1 plan
 Plans:
-- [ ] 01-01-PLAN.md -- Write flatten_reports.py script and validate via dry-run
+- [x] 01-01-PLAN.md -- Write flatten_reports.py script and validate via dry-run
 
 ### Phase 2: Run Flatten, Verify & Cleanup Old
 **Goal**: Flat directory structure is in place with verified file counts, and all old timestamped dirs, sim_qps_* dirs, and .log files are removed
@@ -86,7 +86,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Write Flatten Script | 0/1 | Planned | - |
+| 1. Write Flatten Script | 1/1 | Complete | 2026-04-18 |
 | 2. Run Flatten, Verify & Cleanup Old | 0/0 | Not started | - |
 | 3. Create PVC & Infrastructure | 0/0 | Not started | - |
 | 4. Upload to PVC | 0/0 | Not started | - |
@@ -94,4 +94,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 ---
 *Roadmap created: 2026-04-18*
-*Last updated: 2026-04-18*
+*Last updated: 2026-04-18 -- Phase 1 complete*
