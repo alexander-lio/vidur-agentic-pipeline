@@ -46,7 +46,7 @@ Plans:
   5. No .log files remain under reports/
 **Plans:** 2 plans
 Plans:
-- [ ] 02-01-PLAN.md -- Run flatten script for real and verify file counts
+- [x] 02-01-PLAN.md -- Run flatten script for real and verify file counts
 - [ ] 02-02-PLAN.md -- Delete old timestamped dirs, sim_qps_* dirs, .log files and verify cleanup
 
 ### Phase 3: Create PVC & Infrastructure
@@ -90,11 +90,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Write Flatten Script | 1/1 | Complete | 2026-04-18 |
-| 2. Run Flatten, Verify & Cleanup Old | 0/2 | Not started | - |
+| 2. Run Flatten, Verify & Cleanup Old | 1/2 | In progress | - |
 | 3. Create PVC & Infrastructure | 0/0 | Not started | - |
 | 4. Upload to PVC | 0/0 | Not started | - |
 | 5. Local Cleanup & Final Verification | 0/0 | Not started | - |
 
 ---
 *Roadmap created: 2026-04-18*
-*Last updated: 2026-04-18 -- Phase 2 planned (2 plans)*
+*Last updated: 2026-04-18 -- Plan 02-01 complete (flatten executed, 216/216 verified)*
