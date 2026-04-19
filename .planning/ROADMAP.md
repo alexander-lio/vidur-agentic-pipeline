@@ -13,7 +13,7 @@ Reorganize 216 Vidur LLM inference simulation runs from nested timestamped direc
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Write Flatten Script** - Create scripts/flatten_reports.py that reorganizes 8x3x9 combos from timestamped dirs to flat qps_{X}/ layout
-- [ ] **Phase 2: Run Flatten, Verify & Cleanup Old** - Execute flatten script, verify file counts, delete old timestamped dirs and logs
+- [x] **Phase 2: Run Flatten, Verify & Cleanup Old** - Execute flatten script, verify file counts, delete old timestamped dirs and logs
 - [ ] **Phase 3: Create PVC & Infrastructure** - Save PVC manifest, apply it, wait for binding, spin up archive helper pod
 - [ ] **Phase 4: Upload to PVC** - Tar-stream reports/ and cache/ to PVC, verify upload, clean up helper pod
 - [ ] **Phase 5: Local Cleanup & Final Verification** - Delete cache/ and vidur submodule, verify reduced footprint, print final tree
@@ -47,7 +47,7 @@ Plans:
 **Plans:** 2 plans
 Plans:
 - [x] 02-01-PLAN.md -- Run flatten script for real and verify file counts
-- [ ] 02-02-PLAN.md -- Delete old timestamped dirs, sim_qps_* dirs, .log files and verify cleanup
+- [x] 02-02-PLAN.md -- Delete old timestamped dirs, sim_qps_* dirs, .log files and verify cleanup
 
 ### Phase 3: Create PVC & Infrastructure
 **Goal**: A 200Gi PVC is bound in the ml-pipelines namespace and a helper pod is running with the PVC mounted
@@ -57,7 +57,9 @@ Plans:
   1. `k8s/pvc-reports-archive.yaml` exists in the repo with 200Gi, rook-cephfs, ReadWriteMany spec
   2. `kubectl get pvc vidur-reports-archive -n ml-pipelines` shows status Bound
   3. A helper pod is running with the PVC mounted and accepting tar streams
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 03-01-PLAN.md -- Create PVC manifest, apply to cluster, spin up archive helper pod
 
 ### Phase 4: Upload to PVC
 **Goal**: All report data and sklearn cache are on the PVC, verified, and the helper pod is cleaned up
@@ -90,11 +92,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Write Flatten Script | 1/1 | Complete | 2026-04-18 |
-| 2. Run Flatten, Verify & Cleanup Old | 1/2 | In progress | - |
-| 3. Create PVC & Infrastructure | 0/0 | Not started | - |
+| 2. Run Flatten, Verify & Cleanup Old | 2/2 | Complete | 2026-04-18 |
+| 3. Create PVC & Infrastructure | 0/1 | In Progress | - |
 | 4. Upload to PVC | 0/0 | Not started | - |
 | 5. Local Cleanup & Final Verification | 0/0 | Not started | - |
 
 ---
 *Roadmap created: 2026-04-18*
-*Last updated: 2026-04-18 -- Plan 02-01 complete (flatten executed, 216/216 verified)*
+*Last updated: 2026-04-18 -- Phase 3 planned (1 plan: PVC manifest + helper pod)*
