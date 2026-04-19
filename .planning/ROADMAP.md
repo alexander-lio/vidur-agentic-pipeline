@@ -14,9 +14,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Write Flatten Script** - Create scripts/flatten_reports.py that reorganizes 8x3x9 combos from timestamped dirs to flat qps_{X}/ layout
 - [x] **Phase 2: Run Flatten, Verify & Cleanup Old** - Execute flatten script, verify file counts, delete old timestamped dirs and logs
-- [ ] **Phase 3: Create PVC & Infrastructure** - Save PVC manifest, apply it, wait for binding, spin up archive helper pod
-- [ ] **Phase 4: Upload to PVC** - Tar-stream reports/ and cache/ to PVC, verify upload, clean up helper pod
-- [ ] **Phase 5: Local Cleanup & Final Verification** - Delete cache/ and vidur submodule, verify reduced footprint, print final tree
+- [x] **Phase 3: Create PVC & Infrastructure** - Save PVC manifest, apply it, wait for binding, spin up archive helper pod
+- [x] **Phase 4: Upload to PVC** - Tar-stream reports/ to PVC, verify upload, clean up helper pod (cache/ skipped — rebuilt by future jobs)
+- [ ] **Phase 5: Local Cleanup & Final Verification** - Upload cache/ to PVC, delete locally, verify reduced footprint, print final tree (vidur/ kept for Workstream 2)
 
 ## Phase Details
 
@@ -59,7 +59,7 @@ Plans:
   3. A helper pod is running with the PVC mounted and accepting tar streams
 **Plans:** 1 plan
 Plans:
-- [ ] 03-01-PLAN.md -- Create PVC manifest, apply to cluster, spin up archive helper pod
+- [x] 03-01-PLAN.md -- Create PVC manifest, apply to cluster, spin up archive helper pod
 
 ### Phase 4: Upload to PVC
 **Goal**: All report data and sklearn cache are on the PVC, verified, and the helper pod is cleaned up
@@ -70,19 +70,26 @@ Plans:
   2. cache/ directory (~9GB sklearn data) is uploaded to the PVC via tar stream
   3. request_metrics.csv count on PVC matches local count; du output shows expected size
   4. Helper pod is deleted after successful upload verification
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 04-01-PLAN.md -- Upload reports/ and cache/ to PVC via tar streams
+- [ ] 04-02-PLAN.md -- Verify uploaded data integrity and delete helper pod
 
 ### Phase 5: Local Cleanup & Final Verification
-**Goal**: Local disk is reclaimed by removing cache/ and vidur submodule, and the final directory structure is verified
+**Goal**: Local disk is reclaimed by removing cache/ and verifying final repo state. vidur/ submodule is explicitly KEPT.
 **Depends on**: Phase 4
-**Requirements**: DEL-01, DEL-02, DEL-03, VER-03, VER-04
+**Requirements**: DEL-01, DEL-03, VER-03, VER-04
 **Success Criteria** (what must be TRUE):
-  1. cache/ directory is deleted locally (only after ARC-06 verification passed)
-  2. vidur submodule is fully removed (deinit, git rm, .git/modules cleanup, directory gone)
-  3. `du -sh` confirms reduced local footprint (roughly 10GB less)
+  1. cache/ is uploaded to PVC at /archive/cache/ before deletion
+  2. cache/ directory is deleted locally
+  3. `du -sh` confirms reduced local footprint (roughly 9GB less)
   4. Sample listing of reports/baseline/llama3-8b/sarathi/ shows expected qps_*/ structure
   5. Final directory tree (maxdepth 3) printed and looks correct
-**Plans**: TBD
+  6. vidur/ submodule remains intact
+**Plans:** 2 plans
+Plans:
+- [ ] 05-01-PLAN.md -- Upload cache/ to PVC, delete locally, clean up archive-helper pod
+- [ ] 05-02-PLAN.md -- Verify final repo state, reports structure, and print summary
 
 ## Progress
 
@@ -93,10 +100,10 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 |-------|----------------|--------|-----------|
 | 1. Write Flatten Script | 1/1 | Complete | 2026-04-18 |
 | 2. Run Flatten, Verify & Cleanup Old | 2/2 | Complete | 2026-04-18 |
-| 3. Create PVC & Infrastructure | 0/1 | In Progress | - |
-| 4. Upload to PVC | 0/0 | Not started | - |
-| 5. Local Cleanup & Final Verification | 0/0 | Not started | - |
+| 3. Create PVC & Infrastructure | 1/1 | Complete | 2026-04-19 |
+| 4. Upload to PVC | 2/2 | Complete | 2026-04-19 |
+| 5. Local Cleanup & Final Verification | 0/2 | Not started | - |
 
 ---
 *Roadmap created: 2026-04-18*
-*Last updated: 2026-04-18 -- Phase 3 planned (1 plan: PVC manifest + helper pod)*
+*Last updated: 2026-04-18 -- Phase 5 planned (2 plans, 2 waves)*
