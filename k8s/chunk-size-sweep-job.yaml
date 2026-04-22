@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vidur-chunk-size-sweep
+spec:
+  parallelism: 12
+  completions: 12
+  completionMode: Indexed
+  backoffLimit: 100
+  backoffLimitPerIndex: 8
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: vidur
+          image: docker.io/alexanderlio/vidur-sweep:amd64-v7
+          command: ["bash", "scripts/run_expanded_sweep.sh"]
+          env:
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+            - name: TRACE_NAME
+              value: conv
+            - name: SWEEP_MODE
+              value: chunk_size
+            - name: WANDB_MODE
+              value: disabled
+          resources:
+            requests:
+              cpu: "10"
+              memory: "32Gi"
+            limits:
+              cpu: "12"
+              memory: "64Gi"
+          volumeMounts:
+            - name: archive
+              mountPath: /data
+      volumes:
+        - name: archive
+          persistentVolumeClaim:
+            claimName: vidur-reports-archive

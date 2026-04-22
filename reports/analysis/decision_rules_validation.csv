@@ -1,0 +1,73 @@
+model,qps,p99_sla,scheduler,predicted_p99,predicted_throughput,meets_sla,saturation_qps,reason,confidence
+codellama-34b,0.5,30.0,orca,22.31,0.2364,True,1.0,lowest p99 (22.3s) within SLA,high
+codellama-34b,1.0,30.0,sarathi,47.51,0.9151,False,2.0,best available (no scheduler meets 30.0s SLA),high
+codellama-34b,2.0,30.0,orca,46.32,0.6826,False,1.0,best available (no scheduler meets 30.0s SLA),low
+codellama-34b,3.0,30.0,orca,144.96,0.7883,False,1.0,best available (no scheduler meets 30.0s SLA),low
+codellama-34b,5.0,30.0,orca,199.96,0.809,False,1.0,best available (no scheduler meets 30.0s SLA),low
+codellama-34b,8.0,30.0,orca,275.06,0.8044,False,1.0,best available (no scheduler meets 30.0s SLA),low
+codellama-34b,10.0,30.0,orca,280.99,0.805,False,1.0,best available (no scheduler meets 30.0s SLA),low
+codellama-34b,15.0,30.0,orca,223.79,0.8155,False,1.0,best available (no scheduler meets 30.0s SLA),low
+codellama-34b,20.0,30.0,orca,227.12,0.8151,False,1.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,0.5,30.0,sarathi,21.69,0.4896,True,2.0,lowest p99 (21.7s) within SLA,high
+internlm-20b,1.0,30.0,sarathi,30.3,0.9441,False,2.0,best available (no scheduler meets 30.0s SLA),high
+internlm-20b,2.0,30.0,orca,32.48,0.5872,False,1.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,3.0,30.0,orca,57.57,0.7146,False,1.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,5.0,30.0,orca,62.67,0.735,False,1.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,8.0,30.0,sarathi,305.07,1.3873,False,2.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,10.0,30.0,orca,160.89,0.7209,False,1.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,15.0,30.0,orca,164.85,0.7218,False,1.0,best available (no scheduler meets 30.0s SLA),low
+internlm-20b,20.0,30.0,orca,166.83,0.7222,False,1.0,best available (no scheduler meets 30.0s SLA),low
+llama2-70b,0.5,30.0,orca,10.22,0.3051,True,1.0,lowest p99 (10.2s) within SLA,high
+llama2-70b,1.0,30.0,vllm,27.37,0.3967,True,8.0,lowest p99 (27.4s) within SLA,high
+llama2-70b,2.0,30.0,vllm,27.44,0.4939,True,8.0,lowest p99 (27.4s) within SLA,high
+llama2-70b,3.0,30.0,vllm,27.43,0.5384,True,8.0,lowest p99 (27.4s) within SLA,high
+llama2-70b,5.0,30.0,vllm,27.39,0.5809,True,8.0,lowest p99 (27.4s) within SLA,high
+llama2-70b,8.0,30.0,vllm,27.4,0.6071,True,8.0,lowest p99 (27.4s) within SLA,high
+llama2-70b,10.0,30.0,vllm,27.43,0.6159,True,8.0,lowest p99 (27.4s) within SLA,low
+llama2-70b,15.0,30.0,vllm,27.49,0.6273,True,8.0,lowest p99 (27.5s) within SLA,low
+llama2-70b,20.0,30.0,vllm,27.64,0.6308,True,8.0,lowest p99 (27.6s) within SLA,low
+llama2-7b,0.5,30.0,sarathi,6.59,0.4968,True,5.0,lowest p99 (6.6s) within SLA,high
+llama2-7b,1.0,30.0,sarathi,7.37,0.9858,True,5.0,lowest p99 (7.4s) within SLA,high
+llama2-7b,2.0,30.0,orca,5.5,0.9522,True,2.0,lowest p99 (5.5s) within SLA,high
+llama2-7b,3.0,30.0,sarathi,13.0,2.7877,True,5.0,lowest p99 (13.0s) within SLA,high
+llama2-7b,5.0,30.0,orca,2.21,1.5587,True,2.0,lowest p99 (2.2s) within SLA,low
+llama2-7b,8.0,30.0,orca,0.78,1.1024,True,2.0,lowest p99 (0.8s) within SLA,low
+llama2-7b,10.0,30.0,orca,0.78,1.1024,True,2.0,lowest p99 (0.8s) within SLA,low
+llama2-7b,15.0,30.0,orca,0.78,1.1024,True,2.0,lowest p99 (0.8s) within SLA,low
+llama2-7b,20.0,30.0,orca,0.78,1.1024,True,2.0,lowest p99 (0.8s) within SLA,low
+llama3-70b,0.5,30.0,orca,10.77,0.2988,True,1.0,lowest p99 (10.8s) within SLA,high
+llama3-70b,1.0,30.0,vllm,28.75,0.385,True,8.0,lowest p99 (28.8s) within SLA,high
+llama3-70b,2.0,30.0,vllm,28.76,0.4767,True,8.0,lowest p99 (28.8s) within SLA,high
+llama3-70b,3.0,30.0,vllm,28.69,0.5189,True,8.0,lowest p99 (28.7s) within SLA,high
+llama3-70b,5.0,30.0,vllm,28.7,0.5572,True,8.0,lowest p99 (28.7s) within SLA,high
+llama3-70b,8.0,30.0,vllm,28.71,0.5814,True,8.0,lowest p99 (28.7s) within SLA,high
+llama3-70b,10.0,30.0,vllm,28.75,0.5893,True,8.0,lowest p99 (28.8s) within SLA,low
+llama3-70b,15.0,30.0,vllm,28.83,0.5994,True,8.0,lowest p99 (28.8s) within SLA,low
+llama3-70b,20.0,30.0,vllm,28.98,0.6025,True,8.0,lowest p99 (29.0s) within SLA,low
+llama3-8b,0.5,30.0,sarathi,6.91,0.4966,True,5.0,lowest p99 (6.9s) within SLA,high
+llama3-8b,1.0,30.0,orca,5.19,0.7429,True,5.0,lowest p99 (5.2s) within SLA,high
+llama3-8b,2.0,30.0,orca,5.55,0.9481,True,5.0,lowest p99 (5.5s) within SLA,high
+llama3-8b,3.0,30.0,sarathi,9.91,2.8354,True,5.0,lowest p99 (9.9s) within SLA,high
+llama3-8b,5.0,30.0,orca,2.32,1.2815,True,5.0,lowest p99 (2.3s) within SLA,high
+llama3-8b,8.0,30.0,orca,2.32,1.2815,True,5.0,lowest p99 (2.3s) within SLA,low
+llama3-8b,10.0,30.0,orca,2.32,1.2815,True,5.0,lowest p99 (2.3s) within SLA,low
+llama3-8b,15.0,30.0,orca,2.32,1.2815,True,5.0,lowest p99 (2.3s) within SLA,low
+llama3-8b,20.0,30.0,orca,2.32,1.2815,True,5.0,lowest p99 (2.3s) within SLA,low
+phi-2,0.5,30.0,orca,3.37,0.4984,True,10.0,lowest p99 (3.4s) within SLA,high
+phi-2,1.0,30.0,sarathi,3.66,0.9929,True,5.0,lowest p99 (3.7s) within SLA,high
+phi-2,2.0,30.0,orca,2.78,1.3675,True,10.0,lowest p99 (2.8s) within SLA,high
+phi-2,3.0,30.0,orca,2.84,1.6199,True,10.0,lowest p99 (2.8s) within SLA,high
+phi-2,5.0,30.0,orca,1.26,2.4354,True,10.0,lowest p99 (1.3s) within SLA,high
+phi-2,8.0,30.0,orca,0.98,3.1106,True,10.0,lowest p99 (1.0s) within SLA,high
+phi-2,10.0,30.0,orca,1.11,2.65,True,10.0,lowest p99 (1.1s) within SLA,high
+phi-2,15.0,30.0,orca,0.38,2.2163,True,10.0,lowest p99 (0.4s) within SLA,low
+phi-2,20.0,30.0,orca,0.38,2.2163,True,10.0,lowest p99 (0.4s) within SLA,low
+qwen-72b,0.5,30.0,orca,21.79,0.2393,True,2.0,lowest p99 (21.8s) within SLA,high
+qwen-72b,1.0,30.0,orca,8.32,0.3754,True,2.0,lowest p99 (8.3s) within SLA,high
+qwen-72b,2.0,30.0,vllm,24.2,0.5422,True,10.0,lowest p99 (24.2s) within SLA,high
+qwen-72b,3.0,30.0,vllm,24.3,0.5941,True,10.0,lowest p99 (24.3s) within SLA,high
+qwen-72b,5.0,30.0,vllm,24.34,0.6443,True,10.0,lowest p99 (24.3s) within SLA,high
+qwen-72b,8.0,30.0,vllm,24.35,0.6768,True,10.0,lowest p99 (24.4s) within SLA,high
+qwen-72b,10.0,30.0,vllm,24.35,0.6884,True,10.0,lowest p99 (24.4s) within SLA,high
+qwen-72b,15.0,30.0,vllm,24.38,0.7036,True,10.0,lowest p99 (24.4s) within SLA,low
+qwen-72b,20.0,30.0,vllm,24.41,0.7112,True,10.0,lowest p99 (24.4s) within SLA,low

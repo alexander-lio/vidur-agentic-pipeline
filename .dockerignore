@@ -1,0 +1,9 @@
+cache/
+reports/
+data/
+.git/
+k8s/
+docs/
+tests/
+*.pyc
+__pycache__/

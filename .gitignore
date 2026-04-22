@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Vidur outputs
+simulator_output/
+
+# Reports — generated data, stored on PVC (see docs/PVC.md)
+# Only commit the master summary CSVs and top-level plots
+reports/baseline/*/
+reports/expanded/*/
+reports/exp1_baseline/
+reports/exp2_agentic_chain/
+reports/exp3_scheduler_cmp/
+reports/exp4_priority/
+reports/final_comparison/
+reports/queueing_validation/
+# Keep: top-level summaries + analysis outputs
+!reports/baseline/sweep_summary.csv
+!reports/baseline/*.png
+!reports/expanded/cross_workload_comparison.csv
+!reports/expanded/*.png
+!reports/analysis/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# GSD planning (local-only)
+.planning/
+
+# Misc
+*.log
+cache/
+
+# Vidur profiling data (260MB, lives in vidur/ submodule)
+data/profiling/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
